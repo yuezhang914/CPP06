@@ -350,4 +350,8 @@ ex01: pointer/address conversion   -> reinterpret_cast
 ex02: runtime type identification  -> dynamic_cast
 ```
 
-A good defense should be able to explain not only that the casts are used, but why each one is appropriate.
+ex00 uses `static_cast` because it converts between normal scalar types, such as `double` to `int` or `int` to `char`, where the conversion rules are clear.
+
+ex01 uses `reinterpret_cast` because it converts between a pointer address and its integer representation. This is not normal numeric conversion; it reinterprets the same address.
+
+ex02 uses `dynamic_cast` because it needs to identify at runtime the real derived type behind a `Base*` or `Base&` in an inheritance hierarchy.
